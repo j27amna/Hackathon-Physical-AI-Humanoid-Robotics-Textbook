@@ -1,55 +1,85 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Physical AI & Humanoid Robotics Textbook - Project Constitution
 
-## Core Principles
+## Project Overview
+Docusaurus-based interactive textbook with embedded RAG chatbot for Physical AI & Humanoid Robotics course.
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## Tech Stack
+- **Frontend**: Docusaurus (React-based)
+- **Backend**: FastAPI (Python)
+- **Database**: Neon Serverless Postgres (free tier)
+- **Vector Store**: Qdrant Cloud (free tier)
+- **AI**: OpenAI ChatKit SDK
+- **Deployment**: GitHub Pages
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## Content Structure (13 Weeks)
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Module 1: ROS 2 Fundamentals (Weeks 1-5)
+- Physical AI foundations & embodied intelligence
+- ROS 2 architecture: nodes, topics, services, actions
+- Python package development
+- URDF robot descriptions
+- Launch files & parameters
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Module 2: Gazebo & Unity Simulation (Weeks 6-7)
+- Gazebo environment setup
+- Physics & sensor simulation (LIDAR, cameras, IMUs)
+- URDF/SDF formats
+- Unity integration for visualization
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Module 3: NVIDIA Isaac Platform (Weeks 8-10)
+- Isaac Sim & SDK overview
+- AI-powered perception & manipulation
+- Reinforcement learning for control
+- Sim-to-real transfer techniques
 
-### [PRINCIPLE_6_NAME]
+### Module 4: Humanoid & Conversational AI (Weeks 11-13)
+- Humanoid kinematics & dynamics
+- Bipedal locomotion & balance
+- GPT integration for conversational robotics
+- Voice-to-action (Whisper)
+- Multi-modal interaction
+
+## Hardware Requirements
+**Workstation**: RTX 4070 Ti+, 64GB RAM, Ubuntu 22.04
+**Edge Kit**: Jetson Orin Nano ($700), RealSense D435i
+**Robot Options**: Unitree Go2 ($3k) or G1 ($16k)
+**Cloud Alternative**: AWS g5.2xlarge instances
+
+## File Structure
+
+/
+├── docs/                    # Textbook chapters
+│   ├── module1/            # ROS 2 content
+│   ├── module2/            # Simulation content
+│   ├── module3/            # Isaac content
+│   └── module4/            # VLA content
+├── src/
+│   └── components/
+│       └── ChatWidget.tsx  # RAG chatbot UI
+├── api/                    # FastAPI backend
+│   ├── main.py
+│   ├── rag.py
+│   └── requirements.txt
+├── docusaurus.config.js
+└── package.json
 
 
-[PRINCIPLE__DESCRIPTION]
+## RAG Chatbot Features
+1. Answer questions about textbook content
+2. Support text selection-based queries
+3. Vector search via Qdrant
+4. Context-aware responses using OpenAI
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Deployment Strategy
+1. Build Docusaurus site
+2. Deploy static site to GitHub Pages
+3. Deploy FastAPI backend to Vercel/Railway
+4. Connect frontend to backend API
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
-
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
-
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## Development Phases
+1. Setup Docusaurus project
+2. Create content structure
+3. Write module chapters
+4. Build RAG chatbot backend
+5. Integrate chatbot widget
+6. Deploy and test
